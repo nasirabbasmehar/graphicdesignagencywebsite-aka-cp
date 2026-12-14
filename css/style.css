@@ -752,3 +752,14 @@ p{margin:0 0 1em}
 .footer .social{gap:6px}.footer .social a{width:31px;height:31px}.footer .social a svg{width:14px;height:14px}
 
 .b{font-weight:700}
+
+/* All service cards look and hover the same — graphic design leads by order only */
+.card .card__icon,.card:not(.card--primary) .card__icon{background:var(--bg)}
+.card .card__icon svg{stroke:var(--ink)}
+.card:hover .card__icon{background:var(--orange)}
+.card:hover .card__icon svg{stroke:var(--white)}
+.card{box-shadow:none}
+.card:hover{box-shadow:0 22px 46px rgba(5,39,40,.08)}
+.svc-box .card__icon,.svc-box:not(.svc-box--primary) .card__icon{background:var(--orange)}
+.dd__list li .dd__ic,.dd__list li:nth-child(-n+8) .dd__ic{background:var(--bg)}
+.dd__list li .dd__ic svg,.dd__list li:nth-child(-n+8) .dd__ic svg{stroke:var(--ink)}
