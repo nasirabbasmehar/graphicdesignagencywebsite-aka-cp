@@ -2,6 +2,16 @@
 {
   document.documentElement.classList.remove('no-js');
 
+  // Opened from your computer (file://)? Turn clean links like /about into about.html so the menu works offline.
+  if (location.protocol === 'file:') {
+    const base = location.href.replace(/[^/]*([?#].*)?$/, '');
+    document.querySelectorAll('a[href^="/"]').forEach(a => {
+      const [path, hash = ''] = a.getAttribute('href').split('#');
+      const file = path === '/' ? 'index.html' : path.slice(1).replace(/\/$/, '') + '.html';
+      a.href = base + file + (hash ? '#' + hash : '');
+    });
+  }
+
   // Header: burger + border on scroll + back-to-top
   const header = document.querySelector('.header');
   const burger = document.querySelector('.burger');
