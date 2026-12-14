@@ -8,6 +8,56 @@
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   Content-Security-Policy: default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com; frame-src https://www.google.com https://maps.google.com; object-src 'none'; base-uri 'self'; form-action 'self' mailto:; frame-ancestors 'self'; upgrade-insecure-requests
 
+# HTML pages: declare UTF-8 in the HTTP header too
+/
+  Content-Type: text/html; charset=utf-8
+/about
+  Content-Type: text/html; charset=utf-8
+/services
+  Content-Type: text/html; charset=utf-8
+/portfolio
+  Content-Type: text/html; charset=utf-8
+/testimonials
+  Content-Type: text/html; charset=utf-8
+/location
+  Content-Type: text/html; charset=utf-8
+/contact
+  Content-Type: text/html; charset=utf-8
+/web-design
+  Content-Type: text/html; charset=utf-8
+/seo
+  Content-Type: text/html; charset=utf-8
+/ai-agents
+  Content-Type: text/html; charset=utf-8
+/ai-automation
+  Content-Type: text/html; charset=utf-8
+/brand-identity-design
+  Content-Type: text/html; charset=utf-8
+/photo-compositing
+  Content-Type: text/html; charset=utf-8
+/social-media-design
+  Content-Type: text/html; charset=utf-8
+/print-packaging-design
+  Content-Type: text/html; charset=utf-8
+/logo-design
+  Content-Type: text/html; charset=utf-8
+/flyer-poster-design
+  Content-Type: text/html; charset=utf-8
+/youtube-thumbnail-design
+  Content-Type: text/html; charset=utf-8
+/business-card-design
+  Content-Type: text/html; charset=utf-8
+/google-business-profile
+  Content-Type: text/html; charset=utf-8
+/ai-chatbot
+  Content-Type: text/html; charset=utf-8
+/ai-voice-bot
+  Content-Type: text/html; charset=utf-8
+/web-hosting
+  Content-Type: text/html; charset=utf-8
+/404
+  Content-Type: text/html; charset=utf-8
+
 # Keep the free *.pages.dev address out of Google — only your own domain should rank
 https://:project.pages.dev/*
   X-Robots-Tag: noindex
