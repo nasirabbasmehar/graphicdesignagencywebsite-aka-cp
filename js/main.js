@@ -18,6 +18,19 @@
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
   toTop?.addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }));
 
+  // Services dropdown: tap/click toggle, close on outside click or Escape
+  const dds = document.querySelectorAll('.has-dd');
+  dds.forEach(li => {
+    const btn = li.querySelector('.dd-toggle');
+    btn?.addEventListener('click', e => {
+      e.stopPropagation();
+      const open = li.classList.toggle('open');
+      btn.setAttribute('aria-expanded', String(open));
+    });
+  });
+  document.addEventListener('click', e => dds.forEach(li => { if (!li.contains(e.target)) { li.classList.remove('open'); li.querySelector('.dd-toggle')?.setAttribute('aria-expanded', 'false'); } }));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') dds.forEach(li => li.classList.remove('open')); });
+
   // Reveal on scroll
   const revealEls = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window) {
